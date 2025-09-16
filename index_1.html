@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>WKWebView Blob Demo</title>
+  <style>
+    body { font-family: sans-serif; }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1rem auto;
+    }
+  </style>
+</head>
+<body>
+  <h2>iOS App 傳來的相簿圖片</h2>
+  <div id="container"></div>
+
+  <script>
+    function showImage(base64) {
+      // base64 → Uint8Array
+      const byteCharacters = atob(base64);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+
+      // 建立 Blob 並轉成 URL
+      const blob = new Blob([byteArray], { type: 'image/jpeg' });
+      const url = URL.createObjectURL(blob);
+
+      // 插入到網頁
+      const container = document.getElementById("container");
+      container.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = url;
+      container.appendChild(img);
+    }
+  </script>
+</body>
+</html>
