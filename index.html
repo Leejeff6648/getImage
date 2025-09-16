@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>WKWebView Local File Demo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1rem auto;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>iOS App 傳來的相簿圖片</h2>
+  <div id="container"></div>
+
+  <script>
+    function showImage(path) {
+      const container = document.getElementById("container");
+      container.innerHTML = ""; // 清空舊的
+      const img = document.createElement("img");
+      img.src = path; // 這裡會是 App 傳來的 file:// URL
+      container.appendChild(img);
+    }
+  </script>
+</body>
+
+</html>
